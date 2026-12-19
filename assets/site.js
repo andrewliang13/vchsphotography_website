@@ -132,8 +132,27 @@
         node.style.setProperty('--reveal-delay', `${Math.min(i % 6, 5) * 70}ms`);
         io.observe(node);
       });
+      // Anchor jumps can skip past sections without an intersection event;
+      // reveal anything already above the fold so nothing stays invisible.
+      let sweepQueued = false;
+      const sweep = () => {
+        sweepQueued = false;
+        reveals.forEach((node) => {
+          if (!node.classList.contains('is-in') && node.getBoundingClientRect().top < window.innerHeight) {
+            node.classList.add('is-in');
+            io.unobserve(node);
+          }
+        });
+      };
+      window.addEventListener('scroll', () => {
+        if (!sweepQueued) { sweepQueued = true; requestAnimationFrame(sweep); }
+      }, { passive: true });
+      window.addEventListener('load', sweep);
     }
 
+    window.addEventListener('load', () => {
+      document.querySelectorAll('img:not(.is-loaded)').forEach((img) => img.classList.add('is-loaded'));
+    });
     document.querySelectorAll('img').forEach((img) => {
       const mark = () => img.classList.add('is-loaded');
       if (img.complete && img.naturalWidth) mark();
@@ -172,15 +191,6 @@
     if (preset) preset.click();
   });
 
-  const params = new URLSearchParams(window.location.search);
-  const photographerParam = params.get('photographer');
-  if (photographerParam) {
-    const select = document.querySelector('#photographer');
-    if (select) {
-      const option = [...select.options].find((item) => item.value === photographerParam);
-      if (option) select.value = photographerParam;
-    }
-  }
 
   function payloadLines(payload) {
     return Object.entries(payload)
@@ -206,71 +216,63 @@
   const bookForm = document.querySelector('[data-book-form]');
   if (bookForm) {
     const select = bookForm.querySelector('[data-book-photographer]');
-    const route = bookForm.querySelector('[data-book-route]');
+    const typeSelect = bookForm.querySelector('[data-book-type]');
+    const serviceSelect = bookForm.querySelector('#service');
+    const orgInput = bookForm.querySelector('#organization');
+    const orgReq = bookForm.querySelector('[data-org-req]');
     const submitBtn = bookForm.querySelector('[data-book-submit]');
     const success = bookForm.querySelector('[data-form-success]');
-    const photographersUrl = 'data/photographers.json';
-    let photographers = [];
+    const query = new URLSearchParams(location.search);
 
-    const selected = () => photographers.find((p) => p.id === select?.value) || null;
+    const clubEmail = () => (siteConfig.inquiryEmail || 'vchsphotography@gmail.com').trim();
 
-    const clubEmail = () => (siteConfig.inquiryEmail || '').trim();
-
-    const updateRoute = () => {
-      const person = selected();
-      const club = clubEmail();
-      const email = person ? (person.email || '').trim() : '';
-      if (!person) {
-        if (route) {
-          route.textContent = club
-            ? `No preference — your request goes to the club inbox (${club}).`
-            : `We’ll copy a DM draft for ${siteConfig.instagramHandle}.`;
-        }
-      } else if (email) {
-        if (route) route.textContent = `Your request goes to the club inbox, with ${person.name} copied.`;
-      } else if (club) {
-        if (route) route.textContent = `Your request goes to the club inbox (${club}), asking for ${person.name}.`;
-      } else {
-        if (route) route.textContent = `We’ll copy a DM draft naming ${person.name} for ${siteConfig.instagramHandle}.`;
-      }
-    };
-
-    fetch(photographersUrl)
+    // Optional photographer preference: names only, no contact details.
+    fetch('data/roster.json')
       .then((r) => (r.ok ? r.json() : []))
       .then((list) => {
-        photographers = Array.isArray(list) ? list : [];
-        if (!select) return;
-        const pref = new URLSearchParams(location.search).get('photographer') || '';
-        select.replaceChildren(
-          new Option('Any available photographer', 'any'),
-          ...photographers.map((p) => new Option(p.name, p.id))
-        );
-        if (pref && photographers.some((p) => p.id === pref)) select.value = pref;
-        else select.value = 'any';
-        updateRoute();
+        if (!select || !Array.isArray(list) || !list.length) return;
+        const group = document.createElement('optgroup');
+        group.label = 'Request a photographer';
+        list.forEach((p) => group.appendChild(new Option(p.name, p.id)));
+        select.appendChild(group);
+        const pref = query.get('photographer') || '';
+        if (pref && list.some((p) => p.id === pref)) select.value = pref;
       })
-      .catch(() => {
-        if (select) select.replaceChildren(new Option('Any available photographer', 'any'));
-        updateRoute();
-      })
-      .finally(() => {
-        if (submitBtn) submitBtn.disabled = false;
-      });
+      .catch(() => {});
 
-    const dateInput = bookForm.querySelector('input[type="date"]');
-    if (dateInput) {
-      const now = new Date();
-      dateInput.min = new Date(now.getTime() - now.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+    // Preset from links like book.html?service=headshots or ?type=partnership
+    const serviceKey = query.get('service');
+    if (serviceKey && serviceSelect) {
+      const opt = [...serviceSelect.options].find((o) => o.dataset.key === serviceKey);
+      if (opt) serviceSelect.value = opt.value;
+    }
+    const typeKey = query.get('type');
+    if (typeKey && typeSelect) {
+      const map = { partnership: 'Community service partnership', organization: 'Organization', individual: 'Individual' };
+      if (map[typeKey]) typeSelect.value = map[typeKey];
     }
 
-    select?.addEventListener('change', updateRoute);
+    const syncOrgRequired = () => {
+      const needsOrg = typeSelect && typeSelect.value && typeSelect.value !== 'Individual';
+      if (orgInput) orgInput.required = Boolean(needsOrg);
+      if (orgReq) orgReq.hidden = !needsOrg;
+      if (!needsOrg && orgInput) setError(orgInput, '');
+    };
+    typeSelect?.addEventListener('change', syncOrgRequired);
+
+    const today = () => {
+      const now = new Date();
+      return new Date(now.getTime() - now.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+    };
+    bookForm.querySelectorAll('input[type="date"]').forEach((input) => { input.min = today(); });
 
     const fieldLabel = (field) =>
-      (bookForm.querySelector(`label[for="${field.id}"]`)?.textContent || field.name || 'This field').trim();
+      (bookForm.querySelector(`label[for="${field.id}"]`)?.childNodes[0]?.textContent || field.name || 'This field').trim();
 
-    const setError = (field, message) => {
+    function setError(field, message) {
       const wrap = field.closest('.field') || field.parentElement;
       let note = wrap.querySelector('.field-error');
+      const base = (field.dataset.describedby ??= field.getAttribute('aria-describedby') || '');
       if (message) {
         if (!note) {
           note = document.createElement('p');
@@ -280,13 +282,14 @@
         }
         note.textContent = message;
         field.setAttribute('aria-invalid', 'true');
-        field.setAttribute('aria-describedby', note.id);
+        field.setAttribute('aria-describedby', `${base} ${note.id}`.trim());
       } else {
         note?.remove();
         field.removeAttribute('aria-invalid');
-        field.removeAttribute('aria-describedby');
+        if (base) field.setAttribute('aria-describedby', base);
+        else field.removeAttribute('aria-describedby');
       }
-    };
+    }
 
     const validate = (field) => {
       const value = String(field.value || '').trim();
@@ -294,11 +297,11 @@
       if (field.type === 'email' && value && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(value)) {
         return 'Enter a valid email address, like name@example.com.';
       }
-      if (field.type === 'date' && value) {
-        const today = new Date();
-        today.setHours(0, 0, 0, 0);
-        if (new Date(`${value}T00:00:00`) < today) return 'Choose a date that is today or later.';
+      if (field.type === 'number' && value) {
+        const n = Number(value);
+        if (!Number.isInteger(n) || n < 1) return 'Enter a whole number of people, 1 or more.';
       }
+      if (field.type === 'date' && value && value < today()) return 'Choose a date that is today or later.';
       return '';
     };
 
@@ -346,6 +349,7 @@
       event.preventDefault();
       const trap = bookForm.querySelector('[name="company_website"]');
       if (trap && trap.value.trim()) return;
+      syncOrgRequired();
 
       let firstBad = null;
       fields.forEach((field) => {
@@ -365,12 +369,10 @@
       panel.hidden = true;
 
       const data = Object.fromEntries(new FormData(bookForm).entries());
-      const person = selected();
       const club = clubEmail();
-      const personEmail = person ? (person.email || '').trim() : '';
-      const who = person ? person.name : 'Any available photographer';
+      const who = select ? select.options[select.selectedIndex]?.text || 'No preference' : 'No preference';
       const service = data.service || 'Photography';
-      const subjectLine = `Booking request: ${service} — ${data.name}`;
+      const subjectLine = `${data.inquiry_type === 'Community service partnership' ? 'Partnership inquiry' : 'Booking request'}: ${service} — ${data.organization || data.name}`;
 
       // Human-readable labels become the rows of the email table.
       const rows = {
@@ -379,26 +381,30 @@
         Organization: data.organization || '—',
         'Inquiry type': data.inquiry_type,
         Service: service,
-        Photographer: who,
-        'Community / nonprofit': data.nonprofit || 'No',
+        'Photographer preference': who,
+        'Estimated participants': data.participants || 'Not given',
         'Preferred date': data.preferred_date || 'Flexible',
+        'Alternate date': data.alternate_date || '—',
         'Preferred time': data.preferred_time || 'Flexible',
         Location: data.location,
+        'Intended usage': data.usage || 'Not given',
+        'Community / nonprofit': data.nonprofit || 'No',
         Budget: data.budget || 'Requesting a quote',
         'Project description': data.description,
       };
       const summary = Object.entries(rows).map(([k, v]) => `${k}: ${v}`).join('\n');
-      const mailHref = `mailto:${club}?${personEmail && personEmail !== club ? `cc=${encodeURIComponent(personEmail)}&` : ''}subject=${encodeURIComponent(subjectLine)}&body=${encodeURIComponent(summary)}`;
+      const mailHref = `mailto:${club}?subject=${encodeURIComponent(subjectLine)}&body=${encodeURIComponent(summary)}`;
       const endpoint = (siteConfig.formEndpoint || '').trim();
 
       const fallback = (reason) => {
         setBusy(false);
         showPanel(
           'error',
-          'We couldn’t send your request',
+          'Your request was not sent',
           `<p>${escapeHtml(reason)} Your details are still in the form.</p>
+           <p>You can email the same request to <strong>${escapeHtml(club)}</strong> instead. The button below opens your email app with everything filled in.</p>
            <div class="actions">
-             <a class="btn btn-navy" href="${mailHref}">Email it to ${escapeHtml(club)}</a>
+             <a class="btn btn-navy" href="${mailHref}">Email the request</a>
              <button type="button" class="btn btn-ghost" data-retry>Try again</button>
            </div>`
         );
@@ -409,7 +415,7 @@
       };
 
       if (!endpoint) {
-        fallback('Online booking is offline right now.');
+        fallback('Online requests are unavailable right now.');
         return;
       }
 
@@ -420,7 +426,6 @@
         _template: 'table',
         _captcha: 'false',
       };
-      if (personEmail && personEmail !== club) body._cc = personEmail;
 
       setBusy(true);
       const controller = new AbortController();
@@ -438,21 +443,19 @@
             fallback(
               /activat/i.test(res.message || '')
                 ? 'Online requests are still being set up.'
-                : 'The booking service didn’t accept the request.'
+                : 'The booking service did not accept the request.'
             );
             return;
           }
           setBusy(false);
           bookForm.reset();
           fields.forEach((field) => setError(field, ''));
-          updateRoute();
+          syncOrgRequired();
           bookForm.hidden = true;
           showPanel(
             'ok',
             'Request sent',
-            `<p>Thanks, ${escapeHtml(data.name)}. Your ${escapeHtml(service.toLowerCase())} request went to the club inbox${
-              personEmail ? ` and ${escapeHtml(person.name)}` : ''
-            }. An officer will reply to <strong>${escapeHtml(data.email)}</strong> within 2–3 school days.</p>
+            `<p>Thank you, ${escapeHtml(data.name)}. Your ${escapeHtml(service.toLowerCase())} request reached the club inbox. An officer will reply to <strong>${escapeHtml(data.email)}</strong> within 2–3 school days.</p>
              <p class="form-note">This is not a confirmed booking until an officer replies.</p>
              <div class="actions"><button type="button" class="btn btn-ghost" data-again>Send another request</button></div>`
           );
@@ -467,6 +470,7 @@
           fallback('The connection timed out or dropped.');
         });
     });
+    syncOrgRequired();
   }
 
   document.querySelectorAll('[data-inquiry-form]').forEach((form) => {

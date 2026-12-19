@@ -183,29 +183,76 @@ def cover_for(person: dict):
     return "assets/club/john-indoor/web/196-1m3614-L-DSC09531.JPG"
 
 
+SITE_URL = "https://www.vchsphotography.com"
+DEFAULT_OG = "assets/og/vchs-photography.jpg"
+
+
 def nav(site, active: str, prefix: str = ""):
     links = []
     for item in site["nav"]:
         href = prefix + item["href"]
         current = ' aria-current="page"' if item["href"] == active else ""
         links.append(f'<a href="{href}"{current}>{item["label"]}</a>')
+    links.append(f'<a class="nav-cta" href="{prefix}book.html">Book a Shoot</a>')
     return "\n      ".join(links)
 
 
-def shell(site, title: str, description: str, active: str, body: str, prefix: str = "", over_hero: bool = False):
+def footer(site, prefix: str = ""):
+    return f'''  <footer class="site-footer">
+    <div class="wrap">
+      <div>
+        <strong>{site["shortName"]}</strong>
+        <p>{site["school"]} · {site["city"]}</p>
+        <p>{site["address"]}</p>
+      </div>
+      <div>
+        <strong>Contact</strong>
+        <p><a href="mailto:{site["inquiryEmail"]}">{site["inquiryEmail"]}</a></p>
+        <p><a href="{site["instagram"]}" target="_blank" rel="noreferrer">{site["instagramHandle"]}</a></p>
+        <p><a href="{prefix}book.html">Book a shoot</a> · <a href="{prefix}partnerships.html">Partnerships</a></p>
+        <p><a href="{prefix}donate.html">Support the club</a></p>
+      </div>
+      <div>
+        <strong>Policies</strong>
+        <p><a href="{prefix}privacy.html#photo-usage">Photo usage</a> · <a href="{prefix}privacy.html#photo-removal">Photo removal</a></p>
+        <p><a href="{prefix}privacy.html">Privacy notice</a> · <a href="{prefix}exhibition.html">Exhibitions</a></p>
+        <p>Inquiries are not confirmed bookings.</p>
+      </div>
+    </div>
+  </footer>'''
+
+
+def head_meta(title: str, description: str, path: str = "", og_image: str = "", prefix: str = ""):
+    url = f"{SITE_URL}/{path}" if path else SITE_URL + "/"
+    image = f"{SITE_URL}/{og_image or DEFAULT_OG}"
+    return f'''  <meta name="description" content="{description}" />
+  <link rel="canonical" href="{url}" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="VCHS Photography" />
+  <meta property="og:title" content="{title}" />
+  <meta property="og:description" content="{description}" />
+  <meta property="og:url" content="{url}" />
+  <meta property="og:image" content="{image}" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="{title}" />
+  <meta name="twitter:description" content="{description}" />
+  <meta name="twitter:image" content="{image}" />'''
+
+
+def shell(site, title: str, description: str, active: str, body: str, prefix: str = "", over_hero: bool = False,
+          path: str = "", og_image: str = "", body_class: str = "", extra_head: str = ""):
     fonts = "https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap"
-    bar_attr = ' data-site-bar' + (' class="site-bar is-over-hero"' if over_hero else ' class="site-bar"')
-    if not over_hero:
-        bar_attr = ' class="site-bar" data-site-bar'
+    bar_attr = ' class="site-bar is-over-hero" data-site-bar' if over_hero else ' class="site-bar" data-site-bar'
+    body_attr = f' class="{body_class}"' if body_class else ""
     return f'''<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#00467F" />
-  <meta name="description" content="{description}" />
-  <meta property="og:title" content="{title}" />
-  <meta property="og:description" content="{description}" />
+{head_meta(title, description, path, og_image, prefix)}
   <link rel="icon" href="{prefix}assets/favicon.svg" type="image/svg+xml" />
   <title>{title}</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -213,10 +260,10 @@ def shell(site, title: str, description: str, active: str, body: str, prefix: st
   <link href="{fonts}" rel="stylesheet" />
   <link rel="stylesheet" href="{prefix}assets/site.css" />
   <link rel="stylesheet" href="{prefix}assets/portfolio.css" />
-  <script src="{prefix}assets/motion.js"></script>
+{extra_head}  <script src="{prefix}assets/motion.js"></script>
   <script src="{prefix}assets/rail.js" defer></script>
 </head>
-<body>
+<body{body_attr}>
   <a class="skip-link" href="#main">Skip to content</a>
   <header{bar_attr}>
     <a class="mark" href="{prefix}index.html">{site["shortName"]}<small>Student collective</small></a>
@@ -229,28 +276,7 @@ def shell(site, title: str, description: str, active: str, body: str, prefix: st
   <main id="main">
 {body}
   </main>
-  <footer class="site-footer">
-    <div class="wrap">
-      <div>
-        <strong>{site["shortName"]}</strong>
-        <p>{site["school"]} · {site["city"]}</p>
-        <p>{site["address"]}</p>
-      </div>
-      <div>
-        <strong>Contact</strong>
-        <p><a href="{site["instagram"]}" target="_blank" rel="noreferrer">{site["instagramHandle"]}</a></p>
-        <p><a href="mailto:{site["inquiryEmail"]}">{site["inquiryEmail"]}</a></p>
-        <p><a href="{site["phoneHref"]}">{site["phone"]}</a></p>
-        <p><a href="{site["schoolContact"]}" target="_blank" rel="noreferrer">School contact</a></p>
-      </div>
-      <div>
-        <strong>Policies</strong>
-        <p><a href="{prefix}privacy.html">Privacy notice</a> · <a href="{prefix}exhibition.html">Exhibitions</a></p>
-        <p>Inquiries are not confirmed bookings.</p>
-        <p>Photo removal: message {site["instagramHandle"]}.</p>
-      </div>
-    </div>
-  </footer>
+{footer(site, prefix)}
   <script src="{prefix}assets/site.js"></script>
   <script src="{prefix}assets/gallery.js"></script>
 </body>
@@ -339,7 +365,7 @@ def build_portfolio_page(site, person):
     bio = f'<p class="lede">{person["bio"]}</p>' if person.get("bio") else ""
     empty = ""
     if not images:
-        empty = '<p class="lede">Gallery coming soon. Photographs will appear here once this member uploads an edited set.</p>'
+        empty = '<p class="lede">No public gallery for this photographer yet. See the club’s <a class="link-quiet" href="../work.html">selected work</a>.</p>'
 
     body = f'''    <section class="page-hero">
       <div class="wrap">
@@ -370,10 +396,11 @@ def build_portfolio_page(site, person):
     html = shell(
         site,
         f'{person["name"]} | {site["shortName"]}',
-        f'{person["name"]} — student photographer with VCHS Photography Club.',
+        f'{person["name"]}, student photographer with VCHS Photography Club in San Jose.',
         "portfolios.html",
         body,
         prefix="../",
+        path=f'portfolios/{person["id"]}',
     )
     OUT_PORTFOLIOS.mkdir(exist_ok=True)
     (OUT_PORTFOLIOS / f'{person["id"]}.html').write_text(html)
@@ -425,7 +452,7 @@ def build_portfolios_index(site, people):
     </section>
 '''
     (ROOT / "portfolios.html").write_text(
-        shell(site, f'Portfolios | {site["shortName"]}', "Student photography portfolios from VCHS Photography Club.", "portfolios.html", body)
+        shell(site, f'Portfolios | {site["shortName"]}', "Student photography portfolios from VCHS Photography Club.", "portfolios.html", body, path="portfolios")
     )
 
 

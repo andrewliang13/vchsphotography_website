@@ -1,6 +1,7 @@
 /* Scroll pop-in for cards and photos.
    Loaded in <head> (not deferred) so items are hidden before first paint. */
 (() => {
+  document.documentElement.classList.add('js');
   if (!('IntersectionObserver' in window)) return;
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
@@ -62,7 +63,22 @@ html.motion :is(${ITEMS}).is-popped img { scale: 1; }
         },
         { threshold: 0.12, rootMargin: '0px 0px -6% 0px' }
       );
-      document.querySelectorAll(ITEMS).forEach((el) => io.observe(el));
+      const all = [...document.querySelectorAll(ITEMS)];
+      all.forEach((el) => io.observe(el));
+      // Items skipped by an anchor jump never intersect; show anything above the fold.
+      let queued = false;
+      const sweep = () => {
+        queued = false;
+        all.forEach((el) => {
+          if (el.classList.contains('is-popped') || el.getBoundingClientRect().bottom > 0) return;
+          io.unobserve(el);
+          el.classList.add('is-popped');
+          settle(el);
+        });
+      };
+      window.addEventListener('scroll', () => {
+        if (!queued) { queued = true; requestAnimationFrame(sweep); }
+      }, { passive: true });
     } catch (err) {
       root.classList.remove('motion');
     }

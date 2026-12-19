@@ -1,0 +1,287 @@
+{
+  "_readme": [
+    "Admin-editable content for the homepage, /work, /headshots, /partnerships and the NOVAworks case study.",
+    "After editing, run: python3 scripts/build_pages.py",
+    "Photos are referenced as \"folder/filename-fragment\", resolved against assets/club/<folder>/web/. Example: \"andrew-personal/DSC01465\".",
+    "Only list photos that are authorized for public portfolio use. Set \"authorized\": false to pull a photo without deleting the entry.",
+    "Set \"home\": true on up to six selected photos to show them on the homepage, in list order."
+  ],
+  "testimonials": {
+    "publish": false,
+    "_note": "Keep publish false until NOVAworks participants' publication permission is confirmed in writing.",
+    "attribution": "NOVAworks Headshot Session Participant, October 2026",
+    "items": [
+      "Continue your professionalism and kindness!",
+      "I thoroughly enjoyed, and was impressed by, the event so much that I have no feedback.",
+      "Keep providing the service. A person like me never got these many headshots done so it is very special.",
+      "Excellent overall, much appreciated."
+    ]
+  },
+  "collaborations": [
+    {
+      "name": "NOVAworks Job Center",
+      "work": "Professional headshots for job seekers",
+      "when": "October 2026",
+      "status": "Completed",
+      "href": "projects/novaworks.html",
+      "logo": "assets/club/logos/novaworks-logo.png",
+      "logoPermission": false
+    },
+    {
+      "name": "Valley Humane Society",
+      "work": "Adoption photography for shelter animals",
+      "when": "2026",
+      "status": "Completed",
+      "href": "projects.html#valley-humane",
+      "logo": "assets/club/logos/valley-humane-logo.png",
+      "logoPermission": false
+    },
+    {
+      "name": "Valley Christian Athletics",
+      "work": "Game-day coverage, including Homecoming and Senior Night",
+      "when": "Fall 2026",
+      "status": "Ongoing",
+      "href": "projects.html#athletics",
+      "logo": "",
+      "logoPermission": false
+    },
+    {
+      "name": "Valley Christian Marketing",
+      "work": "Campus storytelling photography",
+      "when": "Since October 2026",
+      "status": "Ongoing",
+      "href": "projects.html#vcs-marketing",
+      "logo": "",
+      "logoPermission": false
+    }
+  ],
+  "selected": [
+    {
+      "src": "andrew-personal/DSC01465",
+      "credit": "Andrew Liang",
+      "alt": "Valley Christian receiver making a one-handed catch at night",
+      "authorized": true,
+      "home": true
+    },
+    {
+      "src": "nova-foruse/IMG_0942",
+      "credit": "NOVAworks session",
+      "alt": "Professional headshot of a NOVAworks participant in a navy blazer, photographed outdoors in warm light",
+      "authorized": true,
+      "home": true
+    },
+    {
+      "src": "john-personal/DSC04448",
+      "credit": "John Wu",
+      "alt": "Volleyball player leaping for a spike inside the Valley Christian gym",
+      "authorized": true,
+      "home": true
+    },
+    {
+      "src": "allen-personal/IMG_7047",
+      "credit": "Allen Wu",
+      "alt": "Volunteer holding a dog close during an adoption shoot",
+      "authorized": true,
+      "home": true
+    },
+    {
+      "src": "andrew-personal/DSC08901",
+      "credit": "Andrew Liang",
+      "alt": "Quarterback holding the ball under stadium lights",
+      "authorized": true,
+      "home": true
+    },
+    {
+      "src": "allen-personal/IMG_7376",
+      "credit": "Allen Wu",
+      "alt": "Orange cat looking up, photographed for adoption",
+      "authorized": true,
+      "home": true
+    },
+    {
+      "src": "allen-personal/IMG_7039",
+      "credit": "Allen Wu",
+      "alt": "Smiling white dog in a harness during a Valley Humane Society adoption shoot",
+      "authorized": true
+    },
+    {
+      "src": "andrew-personal/DSC09875",
+      "credit": "Andrew Liang",
+      "alt": "Valley Christian football players raising their helmets on the field",
+      "authorized": true
+    },
+    {
+      "src": "john-personal/DSC0756_50",
+      "credit": "John Wu",
+      "alt": "Fighter jet banking against a deep blue sky",
+      "authorized": true
+    },
+    {
+      "src": "nova-foruse/IMG_0968",
+      "credit": "NOVAworks session",
+      "alt": "Headshot of a NOVAworks participant in a black top, framed by trees",
+      "authorized": true
+    },
+    {
+      "src": "andrew-personal/DSC00365",
+      "credit": "Andrew Liang",
+      "alt": "Receiver leaping above defenders to grab a pass",
+      "authorized": true
+    },
+    {
+      "src": "john-personal/DSC09218",
+      "credit": "John Wu",
+      "alt": "Blue and gold macaw perched among palm leaves",
+      "authorized": true
+    },
+    {
+      "src": "andrew-personal/DSC01190",
+      "credit": "Andrew Liang",
+      "alt": "Black and white portrait of a football player walking onto the field",
+      "authorized": true
+    },
+    {
+      "src": "nova-foruse/IMG_0990",
+      "credit": "NOVAworks session",
+      "alt": "Headshot of a NOVAworks participant with curly hair in a lavender sweater",
+      "authorized": true
+    },
+    {
+      "src": "austin-personal/IMG_0273",
+      "credit": "Austin Guydish",
+      "alt": "Water skier carving across a lake",
+      "authorized": true
+    },
+    {
+      "src": "john-personal/DSC00228",
+      "credit": "John Wu",
+      "alt": "Sailboat on calm water with snow-capped mountains behind",
+      "authorized": true
+    },
+    {
+      "src": "nova-foruse/IMG_1021",
+      "credit": "NOVAworks session",
+      "alt": "Close headshot of a NOVAworks participant in a navy suit",
+      "authorized": true
+    },
+    {
+      "src": "austin-personal/IMG_7487",
+      "credit": "Austin Guydish",
+      "alt": "Lake reflecting clouds and hills at dusk",
+      "authorized": true
+    },
+    {
+      "src": "allen-personal/IMG_7418",
+      "credit": "Allen Wu",
+      "alt": "Close portrait of a tabby cat with amber eyes",
+      "authorized": true
+    },
+    {
+      "src": "john-personal/END_RESULT",
+      "credit": "John Wu",
+      "alt": "The Andromeda galaxy in a deep star field",
+      "authorized": true
+    },
+    {
+      "src": "nova-foruse/IMG_0886",
+      "credit": "NOVAworks session",
+      "alt": "Studio headshot of a NOVAworks participant against a neutral backdrop",
+      "authorized": true
+    }
+  ],
+  "headshots": {
+    "hero": "nova-foruse/IMG_0968",
+    "heroAlt": "Headshot of a NOVAworks participant photographed outdoors in late afternoon light",
+    "gallery": [
+      {
+        "src": "nova-foruse/IMG_0942",
+        "caption": "NOVAworks session, October 2026",
+        "alt": "Headshot of a NOVAworks participant in a navy blazer and glasses"
+      },
+      {
+        "src": "portraits/andrew-liang",
+        "caption": "Club member portrait",
+        "alt": "Studio portrait of club photographer Andrew Liang"
+      },
+      {
+        "src": "nova-foruse/IMG_0886",
+        "caption": "NOVAworks session, October 2026",
+        "alt": "Studio headshot of a NOVAworks participant against a neutral backdrop"
+      },
+      {
+        "src": "portraits/amanda-garcia",
+        "caption": "Club member portrait",
+        "alt": "Seated studio portrait of club member Amanda Garcia"
+      },
+      {
+        "src": "nova-foruse/IMG_0990",
+        "caption": "NOVAworks session, October 2026",
+        "alt": "Headshot of a NOVAworks participant with curly hair in a lavender sweater"
+      },
+      {
+        "src": "portraits/john-wu",
+        "caption": "Club member portrait",
+        "alt": "Studio portrait of club photographer John Wu"
+      },
+      {
+        "src": "nova-foruse/IMG_1021",
+        "caption": "NOVAworks session, October 2026",
+        "alt": "Close headshot of a NOVAworks participant in a navy suit"
+      },
+      {
+        "src": "portraits/bryan-hu",
+        "caption": "Environmental portrait",
+        "alt": "Club member Bryan Hu seated on grass in evening light"
+      },
+      {
+        "src": "nova-foruse/IMG_1003",
+        "caption": "NOVAworks session, October 2026",
+        "alt": "Headshot of a NOVAworks participant outdoors with flags in the background"
+      },
+      {
+        "src": "portraits/austin-guydish",
+        "caption": "Club member portrait",
+        "alt": "Studio portrait of club member Austin Guydish"
+      },
+      {
+        "src": "portraits/jocelyn-kwok",
+        "caption": "Club member portrait",
+        "alt": "Seated studio portrait of club member Jocelyn Kwok"
+      },
+      {
+        "src": "portraits/thomas-jiang",
+        "caption": "Club member portrait",
+        "alt": "Studio portrait of club photographer Thomas Jiang"
+      }
+    ]
+  },
+  "novaworks": {
+    "photographers": [
+      "katherine-zhao",
+      "serena-wu",
+      "allen-wu",
+      "john-wu",
+      "thomas-jiang",
+      "austin-guydish",
+      "ethan-chen"
+    ],
+    "behindTheScenes": [
+      {
+        "src": "projects/novaworks-bts",
+        "alt": "Club photographers adjusting a participant's pose beside a pine tree"
+      },
+      {
+        "src": "nova-foruse/IMG_1031",
+        "alt": "A club photographer framing a shot against the evening sky"
+      }
+    ],
+    "finals": [
+      "nova-foruse/IMG_0942",
+      "nova-foruse/IMG_0886",
+      "nova-foruse/IMG_0968",
+      "nova-foruse/IMG_0990",
+      "nova-foruse/IMG_1021"
+    ],
+    "finalsAlt": "Final headshot from the NOVAworks session"
+  }
+}

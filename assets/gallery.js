@@ -112,8 +112,10 @@
   document.addEventListener('vchs:filters', relayout);
 
   /* —— Lightbox —— */
+  let group = null;
   function visibleItems() {
-    return [...document.querySelectorAll('.gallery-item')].filter((el) => {
+    const scope = group && document.contains(group) ? group : document;
+    return [...scope.querySelectorAll('.gallery-item')].filter((el) => {
       const section = el.closest('[data-category-section]');
       if (section && section.hidden) return false;
       return el.offsetParent !== null || getComputedStyle(el).display !== 'none';
@@ -171,7 +173,7 @@
     const large = root.querySelector('.photo-lightbox__img');
     const cap = root.querySelector('.photo-lightbox__caption');
     const thumb = img.currentSrc || img.src;
-    const full = fullSrc(thumb);
+    const full = item.dataset.full || fullSrc(thumb);
     const loadToken = String(index);
 
     large.dataset.loadToken = loadToken;
@@ -189,12 +191,16 @@
     const who = (item.dataset.photographer || (caption?.querySelector('span')?.textContent || '').replace(/^Uploaded by /, '')).trim();
     const when = (caption?.querySelector('strong')?.textContent || '').trim();
     cap.replaceChildren();
-    if (who) {
+    if (item.dataset.caption) {
+      const text = document.createElement('strong');
+      text.textContent = item.dataset.caption;
+      cap.appendChild(text);
+    } else if (who) {
       const name = document.createElement('strong');
       name.textContent = `Uploaded by ${who}`;
       cap.appendChild(name);
     }
-    if (when) {
+    if (when && !item.dataset.caption) {
       const date = document.createElement('span');
       date.textContent = when;
       cap.appendChild(date);
@@ -244,8 +250,9 @@
 
   document.addEventListener('click', (event) => {
     const item = event.target.closest('.gallery-item');
-    if (item && item.closest('.masonry')) {
+    if (item && (item.closest('.masonry') || item.closest('[data-lightbox-group]'))) {
       event.preventDefault();
+      group = item.closest('[data-lightbox-group]');
       const items = visibleItems();
       const i = items.indexOf(item);
       if (i >= 0) openAt(i);
@@ -272,6 +279,7 @@
     if (!open) {
       if ((event.key === 'Enter' || event.key === ' ') && event.target.classList?.contains('gallery-item')) {
         event.preventDefault();
+        group = event.target.closest('[data-lightbox-group]');
         const items = visibleItems();
         const i = items.indexOf(event.target);
         if (i >= 0) openAt(i);
@@ -295,6 +303,11 @@
     document.querySelectorAll('.gallery-item').forEach((item) => {
       item.setAttribute('tabindex', '0');
       item.setAttribute('role', 'button');
+      if (item.dataset.caption) {
+        const alt = item.querySelector('img')?.alt || 'photograph';
+        item.setAttribute('aria-label', `View full screen: ${alt}`);
+        return;
+      }
       const who = (item.dataset.photographer || (item.querySelector('figcaption span')?.textContent || '').replace(/^Uploaded by /, '') || 'a club member').trim();
       const when = (item.querySelector('figcaption strong')?.textContent || '').trim();
       item.setAttribute('aria-label', when ? `Photograph uploaded by ${who}, ${when}` : `Photograph uploaded by ${who}`);

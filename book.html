@@ -4,9 +4,22 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#00467F" />
-  <meta name="description" content="Request a photography shoot with VCHS Photography Club. Pick a photographer to email them directly." />
+  <meta name="description" content="Request a photo shoot from VCHS Photography: headshots, team portraits, event coverage and community partnerships. Every request goes to the club inbox." />
+  <link rel="canonical" href="https://www.vchsphotography.com/book" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="VCHS Photography" />
+  <meta property="og:title" content="Book Us | VCHS Photography" />
+  <meta property="og:description" content="Request a photo shoot from VCHS Photography: headshots, team portraits, event coverage and community partnerships. Every request goes to the club inbox." />
+  <meta property="og:url" content="https://www.vchsphotography.com/book" />
+  <meta property="og:image" content="https://www.vchsphotography.com/assets/og/vchs-photography.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Book Us | VCHS Photography" />
+  <meta name="twitter:description" content="Request a photo shoot from VCHS Photography: headshots, team portraits, event coverage and community partnerships. Every request goes to the club inbox." />
+  <meta name="twitter:image" content="https://www.vchsphotography.com/assets/og/vchs-photography.jpg" />
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
-  <title>Book Us | VCHS Photography Club</title>
+  <title>Book Us | VCHS Photography</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
@@ -20,12 +33,13 @@
     <a class="mark" href="index.html">VCHS Photography<small>Student collective</small></a>
     <button class="menu-toggle" type="button" data-menu-toggle aria-expanded="false" aria-controls="site-nav">Menu</button>
     <nav class="site-nav" id="site-nav" data-site-nav aria-label="Site">
-      <a href="index.html">Home</a>
-      <a href="portfolios.html">Portfolios</a>
+      <a href="work.html">Work</a>
+      <a href="headshots.html">Headshots</a>
       <a href="projects.html">Projects</a>
-      <a href="book.html" aria-current="page">Book Us</a>
+      <a href="partnerships.html">Partnerships</a>
+      <a href="portfolios.html">Photographers</a>
       <a href="about.html">About</a>
-      <a href="donate.html">Donate</a>
+      <a class="nav-cta" href="book.html">Book a Shoot</a>
     </nav>
     <a class="btn btn-ghost" href="book.html">Book a Shoot</a>
   </header>
@@ -34,20 +48,20 @@
     <section data-label="Overview" class="page-hero">
       <div class="wrap reveal">
         <h1>Request a shoot.</h1>
-        <p class="lede">Pick a photographer to email them directly, or choose “Any available” to email every photographer who listed an address. A message is an inquiry, not a confirmed booking — for Senior Night and other shoots, say the event, date, and what you need in the description.</p>
+        <p class="lede">Headshots, team portraits, event coverage and community partnerships. Every request goes to the club inbox at vchsphotography@gmail.com, and an officer replies within 2–3 school days.</p>
       </div>
     </section>
 
-    <section data-label="Request a quote" class="section-tight">
+    <section data-label="Pricing and approval" class="section-tight">
 
-      <div class="wrap section-label-row"><p class="section-label"><span>01</span>Request a quote</p></div>
+      <div class="wrap section-label-row"><p class="section-label"><span>01</span>Pricing and approval</p></div>
       <div class="wrap split reveal">
         <div>
           <h2>Request a quote.</h2>
-          <p class="lede">Fixed rates are not published until pricing and payment procedures are school-approved. Some nonprofit and community projects may be offered free of charge or supported by sponsors, subject to availability and approval.</p>
         </div>
         <div>
-          <p class="form-note">Photographers with a listed email get the inquiry in their inbox. Anyone without one still appears — we’ll give you a club Instagram draft naming them.</p>
+          <p class="lede">Fixed rates are not published until pricing and payment procedures are school-approved. Some nonprofit and community projects may be offered free of charge or supported by sponsors, subject to availability and approval.</p>
+          <p class="lede">A request is an inquiry, not a confirmed booking. Shoots are confirmed only after an officer replies and any required school approval is in place.</p>
         </div>
       </div>
     </section>
@@ -57,101 +71,129 @@
       <div class="wrap section-label-row"><p class="section-label"><span>02</span>Inquiry details</p></div>
       <div class="wrap-narrow reveal">
         <h2>Send a request.</h2>
-        <p class="form-note" id="form-setup">Fill in the details below and press Send request. It goes straight to the club inbox (vchsphotography@gmail.com), with your chosen photographer copied when they have a listed email. An officer replies within 2–3 school days.</p>
+        <p class="form-note">Fields marked required must be filled in. Everything else helps us plan but is optional.</p>
 
         <form class="form" data-book-form novalidate>
           <div class="honeypot" aria-hidden="true">
             <label>Company website<input type="text" name="company_website" tabindex="-1" autocomplete="off" /></label>
           </div>
 
-          <div class="field">
-            <label for="photographer">Photographer</label>
-            <select id="photographer" name="photographer" required data-book-photographer aria-describedby="photographer-route">
-              <option value="">Loading…</option>
-            </select>
-            <p class="hint" id="photographer-route" data-book-route aria-live="polite"></p>
-          </div>
+          <fieldset class="form-group">
+            <legend>About the request</legend>
+            <div class="form-row">
+              <div class="field">
+                <label for="inquiry-type">Inquiry type <span class="req">(required)</span></label>
+                <select id="inquiry-type" name="inquiry_type" required data-book-type>
+                  <option value="">Select</option>
+                  <option>Individual</option>
+                  <option>Organization</option>
+                  <option>Community service partnership</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="service">Photography service <span class="req">(required)</span></label>
+                <select id="service" name="service" required>
+                  <option value="">Select</option>
+                  <option data-key="headshots">Professional headshots</option>
+                  <option data-key="groups">Team and group portraits</option>
+                  <option data-key="events">Event documentation</option>
+                  <option data-key="promo">Promotional photography</option>
+                  <option data-key="research">University or research lab photography</option>
+                  <option data-key="sports">Sports and athletics</option>
+                  <option data-key="portraits">Personal portraits</option>
+                  <option data-key="other">Other or custom request</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="field">
+                <label for="photographer">Photographer preference</label>
+                <select id="photographer" name="photographer" data-book-photographer>
+                  <option value="any">No preference</option>
+                  <option value="team">Full photography team</option>
+                </select>
+                <p class="hint">Optional. Organizations can request a team of photographers.</p>
+              </div>
+              <div class="field">
+                <label for="participants">Estimated participants</label>
+                <input id="participants" name="participants" type="number" min="1" max="2000" inputmode="numeric" placeholder="e.g. 25" />
+                <p class="hint">People to photograph or expected attendance.</p>
+              </div>
+            </div>
+          </fieldset>
 
-          <div class="form-row">
-            <div class="field">
-              <label for="inquiry-type">Inquiry type</label>
-              <select id="inquiry-type" name="inquiry_type" required>
-                <option value="">Select</option>
-                <option>Organization</option>
-                <option>Individual</option>
-              </select>
+          <fieldset class="form-group">
+            <legend>When and where</legend>
+            <div class="form-row">
+              <div class="field">
+                <label for="date">Preferred date</label>
+                <input id="date" name="preferred_date" type="date" />
+              </div>
+              <div class="field">
+                <label for="date-alt">Alternate date</label>
+                <input id="date-alt" name="alternate_date" type="date" />
+              </div>
             </div>
-            <div class="field">
-              <label for="service">Photography service</label>
-              <select id="service" name="service" required>
-                <option value="">Select</option>
-                <option>Professional Headshots</option>
-                <option>Portraits</option>
-                <option>School and Community Events</option>
-                <option>Sports and Athletics</option>
-                <option>Creative Photography</option>
-                <option>Nonprofit and Community Projects</option>
-                <option>Other / Custom Request</option>
-              </select>
+            <div class="form-row">
+              <div class="field">
+                <label for="time">Preferred time</label>
+                <input id="time" name="preferred_time" type="text" placeholder="Afternoon, 3–5pm, flexible…" />
+              </div>
+              <div class="field">
+                <label for="location">Location <span class="req">(required)</span></label>
+                <input id="location" name="location" type="text" required placeholder="Address, campus or venue" />
+              </div>
             </div>
-          </div>
+          </fieldset>
 
-          <div class="form-row">
+          <fieldset class="form-group">
+            <legend>Project details</legend>
             <div class="field">
-              <label for="nonprofit">Community / nonprofit project?</label>
-              <select id="nonprofit" name="nonprofit">
-                <option>No</option>
-                <option>Yes</option>
-                <option>Seeking sponsored / free community service</option>
-              </select>
+              <label for="usage">Intended photograph usage</label>
+              <input id="usage" name="usage" type="text" placeholder="LinkedIn, website, printed program, internal use…" />
+            </div>
+            <div class="form-row">
+              <div class="field">
+                <label for="nonprofit">Community or nonprofit project?</label>
+                <select id="nonprofit" name="nonprofit">
+                  <option>No</option>
+                  <option>Yes</option>
+                  <option>Seeking sponsored or free community service</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="budget">Estimated budget</label>
+                <input id="budget" name="budget" type="text" placeholder="Request a quote, or note sponsored/free" />
+              </div>
             </div>
             <div class="field">
-              <label for="date">Preferred date</label>
-              <input id="date" name="preferred_date" type="date" />
+              <label for="description">Project description <span class="req">(required)</span></label>
+              <textarea id="description" name="description" required placeholder="What you need photographed, how many final images, and any deadlines."></textarea>
             </div>
-          </div>
+          </fieldset>
 
-          <div class="form-row">
-            <div class="field">
-              <label for="time">Preferred time</label>
-              <input id="time" name="preferred_time" type="text" placeholder="Afternoon, 3–5pm, flexible…" />
+          <fieldset class="form-group">
+            <legend>Your contact details</legend>
+            <div class="form-row">
+              <div class="field">
+                <label for="name">Your name <span class="req">(required)</span></label>
+                <input id="name" name="name" type="text" required autocomplete="name" />
+              </div>
+              <div class="field">
+                <label for="email">Your email <span class="req">(required)</span></label>
+                <input id="email" name="email" type="email" required autocomplete="email" />
+              </div>
             </div>
             <div class="field">
-              <label for="location">Location</label>
-              <input id="location" name="location" type="text" required />
+              <label for="organization">Organization name <span class="req" data-org-req hidden>(required)</span></label>
+              <input id="organization" name="organization" type="text" autocomplete="organization" />
             </div>
-          </div>
-
-          <div class="field">
-            <label for="budget">Estimated budget</label>
-            <input id="budget" name="budget" type="text" placeholder="Request a quote, or note if seeking sponsored/free support" />
-          </div>
-
-          <div class="field">
-            <label for="description">Project description</label>
-            <textarea id="description" name="description" required></textarea>
-          </div>
-
-          <div class="form-row">
-            <div class="field">
-              <label for="name">Your name</label>
-              <input id="name" name="name" type="text" required autocomplete="name" />
-            </div>
-            <div class="field">
-              <label for="email">Your email</label>
-              <input id="email" name="email" type="email" required autocomplete="email" />
-            </div>
-          </div>
-
-          <div class="field">
-            <label for="organization">Organization</label>
-            <input id="organization" name="organization" type="text" autocomplete="organization" />
-          </div>
+          </fieldset>
 
           <div class="actions" style="margin-top:1rem">
-            <button class="btn btn-navy" type="submit" data-book-submit disabled>Send request</button>
-            <a class="btn btn-ghost" href="https://www.instagram.com/vchs_photography/" target="_blank" rel="noreferrer">DM @vchs_photography</a>
+            <button class="btn btn-navy" type="submit" data-book-submit>Send request</button>
           </div>
+          <p class="form-note">Requests go only to the club inbox. We use your details to reply to this inquiry and nothing else. See the <a href="privacy.html">privacy notice</a>.</p>
           <p class="form-success" data-form-success role="status"></p>
         </form>
       </div>
@@ -167,16 +209,16 @@
       </div>
       <div>
         <strong>Contact</strong>
-        <p><a href="https://www.instagram.com/vchs_photography/" target="_blank" rel="noreferrer">@vchs_photography</a></p>
         <p><a href="mailto:vchsphotography@gmail.com">vchsphotography@gmail.com</a></p>
-        <p><a href="tel:+14085132400">(408) 513-2400</a></p>
-        <p><a href="https://www.vcs.net/about/contact-us" target="_blank" rel="noreferrer">School contact</a></p>
+        <p><a href="https://www.instagram.com/vchs_photography/" target="_blank" rel="noreferrer">@vchs_photography</a></p>
+        <p><a href="book.html">Book a shoot</a> · <a href="partnerships.html">Partnerships</a></p>
+        <p><a href="donate.html">Support the club</a></p>
       </div>
       <div>
         <strong>Policies</strong>
+        <p><a href="privacy.html#photo-usage">Photo usage</a> · <a href="privacy.html#photo-removal">Photo removal</a></p>
         <p><a href="privacy.html">Privacy notice</a> · <a href="exhibition.html">Exhibitions</a></p>
         <p>Inquiries are not confirmed bookings.</p>
-        <p>Photo removal: message @vchs_photography.</p>
       </div>
     </div>
   </footer>

@@ -16,28 +16,28 @@
   "formEndpoint": "https://formsubmit.co/ajax/vchsphotography@gmail.com",
   "nav": [
     {
-      "label": "Home",
-      "href": "index.html"
+      "label": "Work",
+      "href": "work.html"
     },
     {
-      "label": "Portfolios",
-      "href": "portfolios.html"
+      "label": "Headshots",
+      "href": "headshots.html"
     },
     {
       "label": "Projects",
       "href": "projects.html"
     },
     {
-      "label": "Book Us",
-      "href": "book.html"
+      "label": "Partnerships",
+      "href": "partnerships.html"
+    },
+    {
+      "label": "Photographers",
+      "href": "portfolios.html"
     },
     {
       "label": "About",
       "href": "about.html"
-    },
-    {
-      "label": "Donate",
-      "href": "donate.html"
     }
   ]
 }
